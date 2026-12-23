@@ -2,6 +2,8 @@
 
 A documentation theme for [Staticberg](https://github.com/yashjawale/staticberg) sites. It follows the look of Docusaurus's default theme and the colors of the WordPress 7.1 admin's default color scheme, and it is a standalone block theme: `theme.json`, templates, parts and patterns of core blocks, with no JavaScript, no build step, and nothing that needs a server once the site is exported.
 
+**Documentation and demo:** https://yashjawale.in/berg-docs/ is a Staticberg site built with this theme from the Markdown in [`docs/`](docs/). The [workflow](.github/workflows/pages.yml) assembles the source from `docs/` and the theme files, builds it with Staticberg, and deploys it to GitHub Pages.
+
 - A sticky top bar with the site title, logo, and the site's own pages.
 - A sidebar built from the documentation menu the plugin creates, with the current page and its parents highlighted.
 - A menu for small screens, made from a core Details block, so it needs no script.
