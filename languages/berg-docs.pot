@@ -1,0 +1,320 @@
+# Copyright (C) 2026 Berg Docs contributors
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-22T18:13:27+00:00\n"
+"Project-Id-Version: Berg Docs 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/berg-docs\n"
+"X-Domain: berg-docs\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+msgid "Berg Docs"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css:3
+msgid "https://github.com/yashjawale/staticberg"
+msgstr ""
+
+#. Description of the theme
+#: style.css:5
+msgid "A documentation block theme for Staticberg sites, in the style of Docusaurus and the WordPress admin colors. A sidebar built from the documentation menu, breadcrumbs, readable Markdown blocks, and no scripts. Light mode only."
+msgstr ""
+
+#. Author of the theme
+#: style.css:4
+msgid "Berg Docs contributors"
+msgstr ""
+
+#: patterns/docs-navigation.php:3
+msgctxt "Pattern title"
+msgid "Documentation navigation"
+msgstr ""
+
+#: patterns/docs-navigation.php:5
+msgctxt "Pattern description"
+msgid "The documentation menu as a sidebar tree that stays open."
+msgstr ""
+
+#: patterns/docs-navigation.php:12
+msgctxt "navigation landmark label"
+msgid "Documentation"
+msgstr ""
+
+#: patterns/footer-credit.php:3
+msgctxt "Pattern title"
+msgid "Footer credit"
+msgstr ""
+
+#: patterns/footer-credit.php:5
+msgctxt "Pattern description"
+msgid "A line crediting the tool that built the site."
+msgstr ""
+
+#. translators: %s: link to Staticberg, the tool that builds the site.
+#: patterns/footer-credit.php:17
+#, php-format
+msgid "Built with %s"
+msgstr ""
+
+#: patterns/mobile-nav.php:3
+msgctxt "Pattern title"
+msgid "Documentation menu for small screens"
+msgstr ""
+
+#: patterns/mobile-nav.php:5
+msgctxt "Pattern description"
+msgid "The sidebar inside a disclosure, shown where the sidebar itself does not fit. It needs no script."
+msgstr ""
+
+#: patterns/mobile-nav.php:13
+msgctxt "summary of the menu shown on small screens"
+msgid "Documentation menu"
+msgstr ""
+
+#: patterns/no-results.php:3
+msgctxt "Pattern title"
+msgid "No posts found"
+msgstr ""
+
+#: patterns/no-results.php:5
+msgctxt "Pattern description"
+msgid "What a list of posts says when there is nothing to list."
+msgstr ""
+
+#: patterns/no-results.php:13
+msgctxt "shown when a list of posts is empty"
+msgid "There is nothing here yet."
+msgstr ""
+
+#: patterns/page-not-found.php:3
+msgctxt "Pattern title"
+msgid "Page not found"
+msgstr ""
+
+#: patterns/page-not-found.php:5
+msgctxt "Pattern description"
+msgid "The content of the 404 page."
+msgstr ""
+
+#: patterns/page-not-found.php:13
+msgctxt "heading of the 404 page"
+msgid "Page not found"
+msgstr ""
+
+#: patterns/page-not-found.php:17
+msgctxt "text of the 404 page"
+msgid "The page you are looking for may have moved or may never have existed."
+msgstr ""
+
+#: patterns/page-not-found.php:22
+msgctxt "button on the 404 page"
+msgid "Back to the home page"
+msgstr ""
+
+#: theme.json
+msgctxt "Style variation name"
+msgid "Berg Docs"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Base"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Contrast"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary hover"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary active"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Primary light"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Gray 100"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Gray 200"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Gray 300"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Gray 400"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Gray 600"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Gray 700"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Gray 800"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Success"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Warning"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Error"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Synced"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "System"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Monospace"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Extra large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "2X large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Huge"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2X small"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Extra small"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "Extra large"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2X large"
+msgstr ""
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Low"
+msgstr ""
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Documentation header"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Documentation sidebar"
+msgstr ""

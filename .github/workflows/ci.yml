@@ -1,0 +1,66 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # The Staticberg commit the render test runs against. Bump it when the plugin's documentation contract changes.
+  STATICBERG_REF: main
+
+jobs:
+  lint:
+    name: Lint
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+      - run: npm ci
+      - run: npm test
+
+  render:
+    name: Render with Staticberg
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: theme
+      - uses: actions/checkout@v4
+        with:
+          repository: yashjawale/staticberg
+          ref: ${{ env.STATICBERG_REF }}
+          path: staticberg
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          tools: composer
+      - name: Start the Staticberg test site
+        working-directory: staticberg
+        run: |
+          composer install --no-interaction --prefer-dist
+          npm ci
+          npm run build
+          npm run env:start
+      - name: Build the fixtures with this theme and check them
+        working-directory: theme
+        env:
+          STATICBERG_DIR: ${{ github.workspace }}/staticberg
+        run: |
+          npm ci
+          npm run test:render
+      - name: Theme Check
+        working-directory: theme
+        run: ./scripts/theme-check.sh "${{ github.workspace }}/staticberg"

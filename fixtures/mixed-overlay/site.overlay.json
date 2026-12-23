@@ -1,0 +1,6 @@
+{
+    "site": {
+        "postsPerPage": 2,
+        "homepage": { "show": "page", "page": "home", "postsPage": "blog" }
+    }
+}

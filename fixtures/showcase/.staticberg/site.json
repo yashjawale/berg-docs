@@ -1,0 +1,26 @@
+{
+    "formatVersion": 1,
+    "site": {
+        "title": "Acme Docs",
+        "tagline": "Documentation for the Acme toolkit",
+        "language": "en-US",
+        "timezone": "UTC",
+        "permalinks": {
+            "structure": "/%postname%/"
+        },
+        "homepage": {
+            "show": "page",
+            "page": "guide"
+        }
+    },
+    "theme": {
+        "source": "local",
+        "slug": "berg-docs"
+    },
+    "docs": {
+        "sections": [
+            { "title": "Guide", "directory": "guide" },
+            { "title": "Reference", "directory": "reference" }
+        ]
+    }
+}

@@ -1,0 +1,12 @@
+# Files that are only for developing the theme stay out of `git archive`, so out of the release ZIP and out of
+# the archives GitHub serves to `wp staticberg install-theme --repository`.
+/.editorconfig export-ignore
+/.gitattributes export-ignore
+/.github export-ignore
+/.gitignore export-ignore
+/.wp-env.json export-ignore
+/fixtures export-ignore
+/package.json export-ignore
+/package-lock.json export-ignore
+/schemas export-ignore
+/scripts export-ignore

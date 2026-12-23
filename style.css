@@ -1,0 +1,24 @@
+/*
+Theme Name: Berg Docs
+Theme URI: https://github.com/yashjawale/berg-docs
+Author: Berg Docs contributors
+Description: A documentation block theme for Staticberg sites, in the style of Docusaurus and the WordPress admin colors. A sidebar built from the documentation menu, breadcrumbs, readable Markdown blocks, and no scripts. Light mode only.
+Version: 0.1.0
+Requires at least: 7.1
+Tested up to: 7.1
+Requires PHP: 8.4
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: berg-docs
+Tags: full-site-editing, custom-colors, one-column, translation-ready
+*/
+
+/*
+ * Berg Docs, Copyright 2026 Berg Docs contributors.
+ * Berg Docs is distributed under the terms of the GNU GPL, version 2 or later.
+ *
+ * Intentionally empty.
+ *
+ * Block themes do not print this file on the front end, and every style of this theme lives in
+ * theme.json so the Site Editor can read it and a static export carries it inline.
+ */

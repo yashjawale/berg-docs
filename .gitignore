@@ -1,0 +1,5 @@
+/node_modules/
+/dist/
+/.wp-env/
+/.build-test/
+.DS_Store

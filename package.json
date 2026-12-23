@@ -1,0 +1,21 @@
+{
+	"name": "berg-docs",
+	"version": "0.1.0",
+	"private": true,
+	"description": "A documentation block theme for Staticberg sites.",
+	"license": "GPL-2.0-or-later",
+	"engines": {
+		"node": ">=20"
+	},
+	"scripts": {
+		"lint": "node scripts/lint.mjs",
+		"lint:php": "find patterns -name '*.php' -print0 | xargs -0 -n1 php -l",
+		"test": "npm run lint && npm run lint:php",
+		"test:render": "node scripts/test-render.mjs",
+		"i18n:make-pot": "bash scripts/make-pot.sh",
+		"package": "node scripts/package.mjs"
+	},
+	"devDependencies": {
+		"ajv": "^8.17.1"
+	}
+}
