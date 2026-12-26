@@ -1,7 +1,8 @@
 # Builds the documentation in docs/ with this theme and publishes it to GitHub Pages.
 #
 # This is Staticberg's examples/github-pages/staticberg.yml, with one step added: the source is assembled from
-# docs/ plus the theme files of the commit being built, so a change to the theme shows up in the site.
+# docs/ plus the theme files of the commit being built, so a change to the theme shows up in the site. The address
+# the site is published at is the "destination" in docs/.staticberg/site.json.
 #
 # - Pull requests build and check the site and keep it as a downloadable artifact. They never publish, and the
 #   job has a read-only token and no secrets.
@@ -20,10 +21,6 @@ concurrency:
   group: pages-${{ github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-env:
-  # The Staticberg commit that supplies the build environment. Move it deliberately when you want a newer one.
-  STATICBERG_REF: 2eb8f211f01497bcf0f5a30d8f9a05bf7833b631
-
 jobs:
   build:
     name: Build and check the site
@@ -34,29 +31,6 @@ jobs:
         with:
           path: theme
           persist-credentials: false
-      - uses: actions/checkout@v7
-        with:
-          repository: yashjawale/staticberg
-          ref: ${{ env.STATICBERG_REF }}
-          path: staticberg
-          persist-credentials: false
-
-      # The public URL of the published site, including the project path. The account's user site has a custom
-      # domain, so GitHub serves this project under it; the repository variable STATICBERG_DESTINATION holds
-      # that address (Settings > Secrets and variables > Actions > Variables).
-      - name: Choose the production URL
-        id: destination
-        env:
-          CONFIGURED_URL: ${{ vars.STATICBERG_DESTINATION }}
-        run: |
-          owner="${GITHUB_REPOSITORY_OWNER,,}"
-          repository="${GITHUB_REPOSITORY#*/}"
-          repository="${repository,,}"
-          path="$repository/"
-          [ "$repository" = "$owner.github.io" ] && path=""
-          url="${CONFIGURED_URL:-https://$owner.github.io/$path}"
-          echo "Publishing to $url"
-          echo "url=$url" >> "$GITHUB_OUTPUT"
 
       # The documentation is the source; the theme files are copied in as a local theme, the same files a
       # release ZIP carries.
@@ -67,22 +41,16 @@ jobs:
           mkdir -p "$RUNNER_TEMP/source/themes/berg-docs"
           (cd theme && cp -a --parents style.css theme.json templates parts patterns languages screenshot.png "$RUNNER_TEMP/source/themes/berg-docs/")
 
-      - name: Build
-        env:
-          SITE_URL: ${{ steps.destination.outputs.url }}
-        run: |
-          mkdir "$RUNNER_TEMP/site"
-          staticberg/build-environment/build.sh "$RUNNER_TEMP/source" "$RUNNER_TEMP/site" "$SITE_URL"
-
-      # Serves the output as a static host would, with WordPress gone, and requests every route and local link.
-      - name: Serve and check
-        env:
-          SITE_URL: ${{ steps.destination.outputs.url }}
-        run: node staticberg/scripts/check-static-site.mjs --output "$RUNNER_TEMP/site" --destination "$SITE_URL"
+      # Builds, validates, and serves the site over HTTP as a static host would. The version after "@" chooses the
+      # Staticberg build that runs.
+      - id: site
+        uses: yashjawale/staticberg@v0
+        with:
+          source: ${{ runner.temp }}/source
 
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: ${{ runner.temp }}/site
+          path: ${{ steps.site.outputs.path }}
 
   deploy:
     name: Deploy to GitHub Pages

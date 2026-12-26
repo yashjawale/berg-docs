@@ -17,6 +17,7 @@
         "source": "local",
         "slug": "berg-docs"
     },
+    "destination": "https://yashjawale.in/berg-docs/",
     "docs": {
         "sections": [
             { "title": "Guide", "directory": "guide" },
